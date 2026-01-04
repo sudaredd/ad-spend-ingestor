@@ -1,0 +1,23 @@
+app:
+  mock:
+    enabled: true
+  google-ads:
+    enabled: false
+    developer-token: "mock-dev-token"
+    client-id: "mock-client-id"
+    client-secret: "mock-client-secret"
+    refresh-token: "mock-refresh-token"
+    login-customer-id: "1234567890"
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  cassandra:
+    keyspace-name: ad_guardrail
+    contact-points: localhost
+    port: 9042
+    local-datacenter: datacenter1
+    schema-action: create_if_not_exists

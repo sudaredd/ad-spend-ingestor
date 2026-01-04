@@ -1,0 +1,4 @@
+confluent-kafka
+playwright
+google-generativeai
+python-dotenv

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: ad-spend-ingestor
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  shutdown: graceful
+  port: 8080
+
+logging:
+  level:
+    com.example.adspend: DEBUG
+
+resilience4j:
+  retry:
+    instances:
+      googleAdsApi:
+        max-attempts: 3
+        wait-duration: 2s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        max-wait-duration: 30s
+  circuitbreaker:
+    instances:
+      googleAdsApi:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 60s
+        permitted-number-of-calls-in-half-open-state: 3

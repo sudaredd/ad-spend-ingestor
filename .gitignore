@@ -1,0 +1,13 @@
+target/
+*.class
+.idea/
+*.iml
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+analysis.json
+repomix-output.xml
